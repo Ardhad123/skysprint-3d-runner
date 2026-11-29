@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkySprint 3D — LiveOps Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="menu-toggle" class="icon-btn" aria-label="Toggle Navigation">&#9776;</button>
+      <div class="brand">
+        <strong>SkySprint 3D</strong>
+        <span class="badge" id="env-badge">UNCONNECTED</span>
+      </div>
+      <div class="actor-bar">
+        <span id="actor-info">Not signed in</span>
+        <button id="reauth-btn" class="btn small secondary hidden">Re-auth</button>
+        <button id="logout-btn" class="btn small danger hidden">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar">
+        <nav id="nav-list"></nav>
+      </aside>
+
+      <main class="main">
+        <div id="auth-gate" class="card auth-card">
+          <h1>Admin Sign-In</h1>
+          <p class="muted">
+            Connect to your Firebase project via Firebase Auth ID Token (never embed service-account keys in browser code),
+            or open the clearly labeled Local QA Sandbox to test LiveOps workflows offline.
+          </p>
+          <div class="form-grid">
+            <label>Cloud Functions Base URL
+              <input id="cfg-url" type="url" placeholder="https://us-central1-your-project.cloudfunctions.net" />
+            </label>
+            <label>Firebase ID Token (Bearer)
+              <input id="cfg-token" type="password" placeholder="Paste Firebase Auth ID token" />
+            </label>
+            <button id="connect-btn" class="btn primary">Connect to Firebase Backend</button>
+          </div>
+          <hr />
+          <div class="form-grid">
+            <label>Local QA Sandbox Role (Offline UI Simulation Only)
+              <select id="sandbox-role">
+                <option value="super_admin">Super Admin</option>
+                <option value="admin">Admin</option>
+                <option value="event_manager">Event Manager</option>
+                <option value="content_manager">Content Manager</option>
+                <option value="read_only_analyst">Read-Only Analyst</option>
+              </select>
+            </label>
+            <button id="sandbox-btn" class="btn secondary">Launch Local QA Sandbox</button>
+          </div>
+          <p id="auth-error" class="error-text"></p>
+        </div>
+
+        <section id="module-view" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

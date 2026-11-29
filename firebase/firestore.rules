@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.active == true;
+    }
+
+    // Default deny everything not explicitly permitted
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Player profiles: owner can read; all writes go through Cloud Functions for schema/username/ban safety
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Wallets and immutable transaction ledger: strictly server-authoritative
+    match /wallets/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+
+      match /transactions/{transactionId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Inventories, upgrades, and entitlements: strictly server-authoritative
+    match /inventories/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    match /upgrades/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Friends & requests: owner reads, Cloud Functions validate mutual state, blocks, and reports
+    match /friends/{uid}/list/{friendUid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    match /friends/{uid}/requests/{requestId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Online-only leaderboards: signed-in read, server-only write
+    match /leaderboards/{seasonId}/entries/{uid} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /leaderboardMetadata/{seasonId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    // Events: published events readable by signed-in clients; draft/scheduled only by admins
+    match /events/{eventId} {
+      allow read: if (isSignedIn() && resource.data.publicationState == 'published') || isAdmin();
+      allow write: if false;
+
+      match /missions/{missionId} {
+        allow read: if isSignedIn() || isAdmin();
+        allow write: if false;
+      }
+
+      match /participants/{uid} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Catalogs, missions, config, seasons, achievements, announcements: signed-in read, server-only write
+    match /missions/{missionId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /dailyChallenges/{challengeId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /shopCatalog/{productId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /shopRotations/{rotationId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /skinsCatalog/{skinId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if (isSignedIn() && resource.data.active == true) || isAdmin();
+      allow write: if false;
+    }
+
+    match /gameConfig/{configVersion} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /seasons/{seasonId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    match /achievements/{achievementId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if false;
+    }
+
+    // Admin, moderation, audit logs, and support tickets
+    match /adminUsers/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /playerReports/{reportId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /supportTickets/{ticketId} {
+      allow read: if (isSignedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+  }
+}

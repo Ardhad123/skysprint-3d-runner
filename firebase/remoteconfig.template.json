@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "configVersion": {
+      "defaultValue": { "value": "1" },
+      "valueType": "NUMBER"
+    },
+    "maintenanceMode": {
+      "defaultValue": { "value": "false" },
+      "valueType": "BOOLEAN"
+    },
+    "maintenanceMessage": {
+      "defaultValue": { "value": "" },
+      "valueType": "STRING"
+    },
+    "baseRunSpeed": {
+      "defaultValue": { "value": "13.5" },
+      "valueType": "NUMBER"
+    },
+    "maxRunSpeed": {
+      "defaultValue": { "value": "28.0" },
+      "valueType": "NUMBER"
+    },
+    "interstitialFrequency": {
+      "defaultValue": { "value": "3" },
+      "valueType": "NUMBER"
+    },
+    "maxRevivesPerRun": {
+      "defaultValue": { "value": "1" },
+      "valueType": "NUMBER"
+    },
+    "rewardedDoubleCoinsEnabled": {
+      "defaultValue": { "value": "true" },
+      "valueType": "BOOLEAN"
+    }
+  },
+  "version": {
+    "versionNumber": "1"
+  }
+}

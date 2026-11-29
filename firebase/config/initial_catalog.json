@@ -1,0 +1,32 @@
+{
+  "skins": [
+    { "id": "sky_runner", "name": "Sky Runner", "description": "Default aerodynamic cobalt suit.", "rarity": "Common", "currency": "coins", "price": 0, "primaryColor": "#1E88E5", "accentColor": "#00E5FF", "visorColor": "#FFD54F", "available": true },
+    { "id": "solar_flare", "name": "Solar Flare", "description": "Vibrant sunset orange runner armor.", "rarity": "Rare", "currency": "coins", "price": 1200, "primaryColor": "#FB8C00", "accentColor": "#FFF176", "visorColor": "#263238", "available": true },
+    { "id": "neon_cyber", "name": "Neon Cyber", "description": "Electric magenta street-sprint suit.", "rarity": "Epic", "currency": "gems", "price": 120, "primaryColor": "#8E24AA", "accentColor": "#00E676", "visorColor": "#00E5FF", "available": true },
+    { "id": "golden_apex", "name": "Golden Apex", "description": "Championship gilded carbon chassis.", "rarity": "Legendary", "currency": "gems", "price": 300, "primaryColor": "#FFB300", "accentColor": "#FFFFFF", "visorColor": "#D500F9", "available": true },
+    { "id": "frost_festival", "name": "Frost Festival", "description": "Seasonal glacier spirit armor.", "rarity": "Event Exclusive", "currency": "eventTokens", "price": 250, "primaryColor": "#29B6F6", "accentColor": "#E1F5FE", "visorColor": "#1A237E", "available": true }
+  ],
+  "shopCatalog": [
+    { "id": "skin_solar_flare", "category": "Skins", "name": "Solar Flare Suit", "description": "Rare sunset armor.", "currency": "coins", "price": 1200, "grantType": "skin", "grantId": "solar_flare", "available": true },
+    { "id": "skin_neon_cyber", "category": "Featured", "name": "Neon Cyber Suit", "description": "Epic cyberpunk suit.", "currency": "gems", "price": 120, "grantType": "skin", "grantId": "neon_cyber", "available": true },
+    { "id": "skin_golden_apex", "category": "Gem Items", "name": "Golden Apex Suit", "description": "Legendary championship chassis.", "currency": "gems", "price": 300, "grantType": "skin", "grantId": "golden_apex", "available": true },
+    { "id": "skin_frost_festival", "category": "Event Items", "name": "Frost Festival Suit", "description": "Event exclusive glacier armor (tokens expire with event).", "currency": "eventTokens", "price": 250, "grantType": "skin", "grantId": "frost_festival", "available": true },
+    { "id": "util_shield", "category": "Utilities", "name": "Energy Shield x1", "description": "Absorbs 1 obstacle hit.", "currency": "coins", "price": 100, "grantType": "utility", "grantId": "shield", "grantQty": 1, "available": true },
+    { "id": "util_coin_magnet", "category": "Utilities", "name": "Coin Magnet x1", "description": "Pulls coins across all lanes.", "currency": "coins", "price": 100, "grantType": "utility", "grantId": "coin_magnet", "grantQty": 1, "available": true },
+    { "id": "util_score_booster", "category": "Utilities", "name": "Score Booster x1", "description": "2x score gain temporarily.", "currency": "coins", "price": 150, "grantType": "utility", "grantId": "score_booster", "grantQty": 1, "available": true },
+    { "id": "util_revive_token", "category": "Special Offers", "name": "Revive Token x1", "description": "Continue once after crashing.", "currency": "gems", "price": 15, "grantType": "utility", "grantId": "revive_token", "grantQty": 1, "available": true },
+    { "id": "util_double_coins", "category": "Coin Items", "name": "Double Coins x1", "description": "2x coin value for one activation.", "currency": "coins", "price": 140, "grantType": "utility", "grantId": "double_coins", "grantQty": 1, "available": true },
+    { "id": "util_temporary_boost", "category": "Coin Items", "name": "Temporary Boost x1", "description": "Invulnerable speed burst.", "currency": "coins", "price": 160, "grantType": "utility", "grantId": "temporary_boost", "grantQty": 1, "available": true },
+    { "id": "bundle_starter_runner", "category": "Bundles", "name": "Runner Starter Pack", "description": "3x Shield, 3x Magnet, 1x Revive Token.", "currency": "gems", "price": 45, "grantType": "bundle", "grants": [{"type": "utility", "id": "shield", "qty": 3}, {"type": "utility", "id": "coin_magnet", "qty": 3}, {"type": "utility", "id": "revive_token", "qty": 1}], "available": true }
+  ],
+  "missions": [
+    { "missionId": "daily_coins_50", "cadence": "daily", "title": "Coin Collector", "description": "Collect 50 coins in runs.", "metric": "coinsCollected", "target": 50, "rewardCurrency": "coins", "rewardAmount": 250 },
+    { "missionId": "daily_levels_2", "cadence": "daily", "title": "Track Finisher", "description": "Complete 2 levels today.", "metric": "levelsCompleted", "target": 2, "rewardCurrency": "coins", "rewardAmount": 400 },
+    { "missionId": "weekly_score_5000", "cadence": "weekly", "title": "Weekly High Roller", "description": "Reach 5,000 cumulative score.", "metric": "scoreTotal", "target": 5000, "rewardCurrency": "gems", "rewardAmount": 25 }
+  ],
+  "achievements": [
+    { "achievementId": "ach_first_win", "category": "Progression", "title": "First Finish", "description": "Complete Level 1.", "metric": "completedLevels", "target": 1, "rewardCurrency": "gems", "rewardAmount": 20 },
+    { "achievementId": "ach_10_wins", "category": "Progression", "title": "Seasoned Sprinter", "description": "Complete 10 levels.", "metric": "completedLevels", "target": 10, "rewardCurrency": "gems", "rewardAmount": 50 },
+    { "achievementId": "ach_1000_coins", "category": "Collection", "title": "Treasure Hunter", "description": "Collect 1,000 total coins.", "metric": "totalCoinsCollected", "target": 1000, "rewardCurrency": "coins", "rewardAmount": 500 }
+  ]
+}

@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="SkySprint 3D"
+config/description="Android-first stylized 3D endless runner with server-authoritative LiveOps."
+config/version="1.0.0"
+run/main_scene="res://scenes/main/AppRoot.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameConfig="*res://autoload/GameConfig.gd"
+AudioManager="*res://autoload/AudioManager.gd"
+SaveManager="*res://autoload/SaveManager.gd"
+FirebaseClient="*res://autoload/FirebaseClient.gd"
+EconomyClient="*res://autoload/EconomyClient.gd"
+LiveOpsClient="*res://autoload/LiveOpsClient.gd"
+MonetizationClient="*res://autoload/MonetizationClient.gd"
+SceneRouter="*res://autoload/SceneRouter.gd"
+
+[display]
+
+window/size/viewport_width=540
+window/size/viewport_height=960
+window/size/window_width_override=450
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+environment/defaults/default_clear_color=Color(0.14, 0.25, 0.45, 1)

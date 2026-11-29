@@ -1,0 +1,14 @@
+{
+  "environment": "staging",
+  "projectId": "",
+  "apiKey": "",
+  "functionsBaseUrl": "",
+  "useEmulator": false,
+  "emulatorBaseUrl": "http://127.0.0.1:5001/demo-skysprint/us-central1",
+  "admob": {
+    "appOpenUnitId": "ca-app-pub-3940256099942544/9257395921",
+    "interstitialUnitId": "ca-app-pub-3940256099942544/1033173712",
+    "rewardedUnitId": "ca-app-pub-3940256099942544/5224354917",
+    "testMode": true
+  }
+}

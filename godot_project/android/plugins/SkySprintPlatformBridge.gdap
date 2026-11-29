@@ -1,0 +1,7 @@
+[config]
+name="SkySprintPlatformBridge"
+binary_type="local"
+binary="plugins/SkySprintPlatformBridge.aar"
+
+[dependencies]
+remote=["com.google.firebase:firebase-auth:23.1.0","com.google.android.gms:play-services-auth:21.2.0","com.google.android.gms:play-services-ads:23.6.0","com.android.billingclient:billing-ktx:7.1.1"]

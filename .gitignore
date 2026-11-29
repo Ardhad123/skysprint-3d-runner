@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+.env.local
+.env.production
+*.keystore
+*.jks
+*service-account*.json
+*google-services*.json
+firebase-debug.log
+firestore-debug.log
+
+# Godot generated files
+godot_project/.godot/
+godot_project/export/
+*.apk
+*.aab
+*.obb
+
+# Node / Firebase build artifacts
+node_modules/
+firebase/functions/node_modules/
+firebase/.firebase/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

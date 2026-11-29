@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /public/events/{eventId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /public/skins/{skinId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

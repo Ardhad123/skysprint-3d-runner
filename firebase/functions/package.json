@@ -1,0 +1,17 @@
+{
+  "name": "skysprint3d-functions",
+  "version": "1.0.0",
+  "description": "Server-authoritative Cloud Functions for SkySprint 3D",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "test": "node --test test/backend.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

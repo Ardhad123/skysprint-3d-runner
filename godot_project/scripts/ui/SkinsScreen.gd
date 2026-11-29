@@ -22,8 +22,8 @@ func _ready() -> void:
 
 	var cam := Camera3D.new()
 	cam.position = Vector3(0, 1.35, 3.2)
-	cam.look_at(Vector3(0, 1.0, 0), Vector3.UP)
 	vp.add_child(cam)
+	cam.look_at(Vector3(0, 1.0, 0), Vector3.UP)
 
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-35, 25, 0)

@@ -12,8 +12,26 @@ var _android_billing_plugin: Object = null
 func _ready() -> void:
 	if Engine.has_singleton("SkySprintAdMob"):
 		_android_ads_plugin = Engine.get_singleton("SkySprintAdMob")
+	elif Engine.has_singleton("SkySprintFirebase"):
+		_android_ads_plugin = Engine.get_singleton("SkySprintFirebase")
 	if Engine.has_singleton("SkySprintBilling"):
 		_android_billing_plugin = Engine.get_singleton("SkySprintBilling")
+	elif Engine.has_singleton("SkySprintFirebase"):
+		_android_billing_plugin = Engine.get_singleton("SkySprintFirebase")
+
+	if _android_ads_plugin != null and _android_ads_plugin.has_signal("rewarded_ad_result"):
+		_android_ads_plugin.connect("rewarded_ad_result", _on_rewarded_ad_result)
+	if _android_billing_plugin != null and _android_billing_plugin.has_signal("play_purchase_result"):
+		_android_billing_plugin.connect("play_purchase_result", _on_play_purchase_result)
+
+func _on_rewarded_ad_result(placement: String, earned: bool) -> void:
+	rewarded_ad_completed.emit(placement, earned)
+
+func _on_play_purchase_result(sku: String, purchase_token: String, order_id: String) -> void:
+	if purchase_token == "":
+		purchase_completed.emit(sku, false, "Purchase cancelled or failed")
+		return
+	await verify_purchase_with_backend(sku, purchase_token, order_id)
 
 func has_no_ads_entitlement() -> bool:
 	return bool(EconomyClient.inventory.get("entitlements", {}).get("noAds", false))

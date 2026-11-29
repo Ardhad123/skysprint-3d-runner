@@ -26,6 +26,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 	_mesh_node = MeshInstance3D.new()
+	_mesh_node.mesh = BoxMesh.new()
 	add_child(_mesh_node)
 	_shape_node = CollisionShape3D.new()
 	add_child(_shape_node)

@@ -137,37 +137,37 @@ static func _build_animations(anim_player: AnimationPlayer) -> void:
 	var idle := _make_anim(1.2, true)
 	_add_vec3_track(idle, "BodyPivot:position", [[0.0, Vector3(0, 0, 0)], [0.6, Vector3(0, 0.05, 0)], [1.2, Vector3(0, 0, 0)]])
 	_add_vec3_track(idle, "BodyPivot:rotation", [[0.0, Vector3.ZERO]])
-	_add_vec3_track(idle, "ArmL:rotation", [[0.0, Vector3(0, 0, 0.12)]])
-	_add_vec3_track(idle, "ArmR:rotation", [[0.0, Vector3(0, 0, -0.12)]])
-	_add_vec3_track(idle, "LegL:rotation", [[0.0, Vector3.ZERO]])
-	_add_vec3_track(idle, "LegR:rotation", [[0.0, Vector3.ZERO]])
+	_add_vec3_track(idle, "BodyPivot/ArmL:rotation", [[0.0, Vector3(0, 0, 0.12)]])
+	_add_vec3_track(idle, "BodyPivot/ArmR:rotation", [[0.0, Vector3(0, 0, -0.12)]])
+	_add_vec3_track(idle, "BodyPivot/LegL:rotation", [[0.0, Vector3.ZERO]])
+	_add_vec3_track(idle, "BodyPivot/LegR:rotation", [[0.0, Vector3.ZERO]])
 	lib.add_animation("idle", idle)
 
 	# 2. running
 	var run := _make_anim(0.48, true)
 	_add_vec3_track(run, "BodyPivot:position", [[0.0, Vector3(0, 0.0, 0)], [0.12, Vector3(0, 0.09, 0)], [0.24, Vector3(0, 0.0, 0)], [0.36, Vector3(0, 0.09, 0)], [0.48, Vector3(0, 0.0, 0)]])
 	_add_vec3_track(run, "BodyPivot:rotation", [[0.0, Vector3(0.16, 0, 0)]])
-	_add_vec3_track(run, "LegL:rotation", [[0.0, Vector3(0.85, 0, 0)], [0.24, Vector3(-0.85, 0, 0)], [0.48, Vector3(0.85, 0, 0)]])
-	_add_vec3_track(run, "LegR:rotation", [[0.0, Vector3(-0.85, 0, 0)], [0.24, Vector3(0.85, 0, 0)], [0.48, Vector3(-0.85, 0, 0)]])
-	_add_vec3_track(run, "ArmL:rotation", [[0.0, Vector3(-0.75, 0, 0.1)], [0.24, Vector3(0.75, 0, 0.1)], [0.48, Vector3(-0.75, 0, 0.1)]])
-	_add_vec3_track(run, "ArmR:rotation", [[0.0, Vector3(0.75, 0, -0.1)], [0.24, Vector3(-0.75, 0, -0.1)], [0.48, Vector3(0.75, 0, -0.1)]])
+	_add_vec3_track(run, "BodyPivot/LegL:rotation", [[0.0, Vector3(0.85, 0, 0)], [0.24, Vector3(-0.85, 0, 0)], [0.48, Vector3(0.85, 0, 0)]])
+	_add_vec3_track(run, "BodyPivot/LegR:rotation", [[0.0, Vector3(-0.85, 0, 0)], [0.24, Vector3(0.85, 0, 0)], [0.48, Vector3(-0.85, 0, 0)]])
+	_add_vec3_track(run, "BodyPivot/ArmL:rotation", [[0.0, Vector3(-0.75, 0, 0.1)], [0.24, Vector3(0.75, 0, 0.1)], [0.48, Vector3(-0.75, 0, 0.1)]])
+	_add_vec3_track(run, "BodyPivot/ArmR:rotation", [[0.0, Vector3(0.75, 0, -0.1)], [0.24, Vector3(-0.75, 0, -0.1)], [0.48, Vector3(0.75, 0, -0.1)]])
 	lib.add_animation("running", run)
 
 	# 3. jump_start
 	var jump_start := _make_anim(0.16, false)
 	_add_vec3_track(jump_start, "BodyPivot:position", [[0.0, Vector3(0, -0.12, 0)], [0.16, Vector3(0, 0.08, 0)]])
 	_add_vec3_track(jump_start, "BodyPivot:rotation", [[0.0, Vector3(-0.1, 0, 0)], [0.16, Vector3(0.15, 0, 0)]])
-	_add_vec3_track(jump_start, "ArmL:rotation", [[0.0, Vector3(0.4, 0, 0.2)], [0.16, Vector3(-2.1, 0, 0.3)]])
-	_add_vec3_track(jump_start, "ArmR:rotation", [[0.0, Vector3(0.4, 0, -0.2)], [0.16, Vector3(-2.1, 0, -0.3)]])
+	_add_vec3_track(jump_start, "BodyPivot/ArmL:rotation", [[0.0, Vector3(0.4, 0, 0.2)], [0.16, Vector3(-2.1, 0, 0.3)]])
+	_add_vec3_track(jump_start, "BodyPivot/ArmR:rotation", [[0.0, Vector3(0.4, 0, -0.2)], [0.16, Vector3(-2.1, 0, -0.3)]])
 	lib.add_animation("jump_start", jump_start)
 
 	# 4. jump_loop
 	var jump_loop := _make_anim(0.4, true)
 	_add_vec3_track(jump_loop, "BodyPivot:rotation", [[0.0, Vector3(0.12, 0, 0)]])
-	_add_vec3_track(jump_loop, "ArmL:rotation", [[0.0, Vector3(-2.0, 0, 0.35)]])
-	_add_vec3_track(jump_loop, "ArmR:rotation", [[0.0, Vector3(-2.0, 0, -0.35)]])
-	_add_vec3_track(jump_loop, "LegL:rotation", [[0.0, Vector3(0.55, 0, 0)]])
-	_add_vec3_track(jump_loop, "LegR:rotation", [[0.0, Vector3(-0.35, 0, 0)]])
+	_add_vec3_track(jump_loop, "BodyPivot/ArmL:rotation", [[0.0, Vector3(-2.0, 0, 0.35)]])
+	_add_vec3_track(jump_loop, "BodyPivot/ArmR:rotation", [[0.0, Vector3(-2.0, 0, -0.35)]])
+	_add_vec3_track(jump_loop, "BodyPivot/LegL:rotation", [[0.0, Vector3(0.55, 0, 0)]])
+	_add_vec3_track(jump_loop, "BodyPivot/LegR:rotation", [[0.0, Vector3(-0.35, 0, 0)]])
 	lib.add_animation("jump_loop", jump_loop)
 
 	# 5. landing
@@ -180,8 +180,8 @@ static func _build_animations(anim_player: AnimationPlayer) -> void:
 	var sliding := _make_anim(0.3, true)
 	_add_vec3_track(sliding, "BodyPivot:position", [[0.0, Vector3(0, -0.45, 0)]])
 	_add_vec3_track(sliding, "BodyPivot:rotation", [[0.0, Vector3(-1.12, 0, 0)]])
-	_add_vec3_track(sliding, "LegL:rotation", [[0.0, Vector3(-0.2, 0, 0)]])
-	_add_vec3_track(sliding, "LegR:rotation", [[0.0, Vector3(0.25, 0, 0)]])
+	_add_vec3_track(sliding, "BodyPivot/LegL:rotation", [[0.0, Vector3(-0.2, 0, 0)]])
+	_add_vec3_track(sliding, "BodyPivot/LegR:rotation", [[0.0, Vector3(0.25, 0, 0)]])
 	lib.add_animation("sliding", sliding)
 
 	# 7. falling
@@ -200,8 +200,8 @@ static func _build_animations(anim_player: AnimationPlayer) -> void:
 	var victory := _make_anim(1.0, true)
 	_add_vec3_track(victory, "BodyPivot:position", [[0.0, Vector3.ZERO], [0.5, Vector3(0, 0.28, 0)], [1.0, Vector3.ZERO]])
 	_add_vec3_track(victory, "BodyPivot:rotation", [[0.0, Vector3(0, 0, 0)], [1.0, Vector3(0, TAU, 0)]])
-	_add_vec3_track(victory, "ArmL:rotation", [[0.0, Vector3(-2.6, 0, 0.4)]])
-	_add_vec3_track(victory, "ArmR:rotation", [[0.0, Vector3(-2.6, 0, -0.4)]])
+	_add_vec3_track(victory, "BodyPivot/ArmL:rotation", [[0.0, Vector3(-2.6, 0, 0.4)]])
+	_add_vec3_track(victory, "BodyPivot/ArmR:rotation", [[0.0, Vector3(-2.6, 0, -0.4)]])
 	lib.add_animation("victory", victory)
 
 	# 10. preview

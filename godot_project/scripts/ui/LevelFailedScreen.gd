@@ -33,7 +33,7 @@ func _ready() -> void:
 	content.add_child(UITheme.make_primary_button("Home", func(): SceneRouter.navigate("home", {}, false)))
 
 func _on_token_revive() -> void:
-	var gp := SceneRouter._app_root.get_active_gameplay() if SceneRouter._app_root != null else null
+	var gp: LevelSession = SceneRouter._app_root.get_active_gameplay() if SceneRouter._app_root != null else null
 	if gp == null:
 		return
 	var res := await EconomyClient.consume_utility("revive_token", gp.session_id)

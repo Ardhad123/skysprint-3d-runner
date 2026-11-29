@@ -460,3 +460,12 @@ $('sandbox-btn').onclick = () => {
   seedSandboxSnapshot();
   enterDashboard('LOCAL QA SANDBOX');
 };
+
+fetch('runtime_config.json')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((cfg) => {
+    if (cfg && cfg.functionsBaseUrl && $('cfg-url') && !$('cfg-url').value) {
+      $('cfg-url').value = cfg.functionsBaseUrl;
+    }
+  })
+  .catch(() => {});

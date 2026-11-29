@@ -10,6 +10,7 @@ import { createLeaderboardHandlers } from './src/leaderboards.js';
 import { createSocialHandlers } from './src/social.js';
 import { createLiveOpsHandlers } from './src/liveOps.js';
 import { createMonetizationHandlers } from './src/monetization.js';
+import { createPlayApiVerifier } from './src/playApiVerifier.js';
 import { createAdminHelpers } from './src/admin.js';
 import { HttpsError } from './src/validators.js';
 
@@ -62,7 +63,8 @@ const rewards = createRewardsHandlers(db);
 const leaderboards = createLeaderboardHandlers(db);
 const social = createSocialHandlers(db);
 const liveOps = createLiveOpsHandlers(db, adminTools.requireAdmin, adminTools.writeAuditLog);
-const monetization = createMonetizationHandlers(db, null);
+const playVerifier = createPlayApiVerifier(process.env.GOOGLE_PLAY_PACKAGE_NAME);
+const monetization = createMonetizationHandlers(db, playVerifier);
 
 function wrap(handler) {
   return onCall({ cors: true }, async (req) => {

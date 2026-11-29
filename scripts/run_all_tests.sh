@@ -15,4 +15,10 @@ node --test "$ROOT_DIR/admin_dashboard/test/dashboard.test.mjs"
 echo "=== [4/4] Running Godot 4.x Project Integrity & Fairness Validator ==="
 python3 "$ROOT_DIR/scripts/validate_godot_project.py"
 
+GODOT_BIN="${GODOT_BIN:-$(command -v godot4 || command -v godot || echo '/tmp/godot_dl/Godot_v4.3-stable_linux.arm64')}"
+if [ -x "$GODOT_BIN" ]; then
+  echo "=== [5/5] Running Godot 4.3 Headless Runtime Smoke Test (All Screens + 3D Gameplay) ==="
+  GODOT_SILENCE_ROOT_WARNING=1 timeout 90 "$GODOT_BIN" --headless --path "$ROOT_DIR/godot_project" -- --smoke-test
+fi
+
 echo "ALL AUTOMATED CHECKS PASSED."

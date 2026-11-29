@@ -24,6 +24,40 @@ func _ready() -> void:
 	_load_runtime_config()
 	if Engine.has_singleton("SkySprintFirebase"):
 		_android_firebase_plugin = Engine.get_singleton("SkySprintFirebase")
+		if _android_firebase_plugin.has_signal("google_sign_in_result"):
+			_android_firebase_plugin.connect("google_sign_in_result", _on_android_google_sign_in)
+
+func _on_android_google_sign_in(success: bool, google_id_token: String, err_msg: String) -> void:
+	if not success or google_id_token == "":
+		auth_state_changed.emit(false, {"error": err_msg})
+		SceneRouter.notify("Google Sign-In failed: " + err_msg, "error")
+		return
+	await sign_in_with_google_id_token(google_id_token)
+
+func sign_in_with_google_id_token(google_id_token: String) -> Dictionary:
+	var api_key := str(config.get("apiKey", ""))
+	if api_key == "":
+		return {"ok": false, "error": "FIREBASE_API_KEY_MISSING"}
+	var url := "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=%s" % api_key
+	var body := JSON.stringify({
+		"postBody": "id_token=%s&providerId=google.com" % google_id_token,
+		"requestUri": "http://localhost",
+		"returnIdpCredential": true,
+		"returnSecureToken": true
+	})
+	var req := HTTPRequest.new()
+	req.timeout = 12.0
+	add_child(req)
+	var err := req.request(url, PackedStringArray(["Content-Type: application/json"]), HTTPClient.METHOD_POST, body)
+	if err != OK:
+		req.queue_free()
+		return {"ok": false, "error": "AUTH_HTTP_FAILED"}
+	var result = await req.request_completed
+	req.queue_free()
+	var parsed = JSON.parse_string((result[3] as PackedByteArray).get_string_from_utf8())
+	if typeof(parsed) != TYPE_DICTIONARY or parsed.has("error"):
+		return {"ok": false, "error": "FIREBASE_IDP_EXCHANGE_FAILED", "details": parsed}
+	return await sign_in_with_email_token(str(parsed.get("idToken", "")), str(parsed.get("localId", "")), str(parsed.get("email", "")))
 
 func _load_runtime_config() -> void:
 	var path := RUNTIME_CONFIG_PATH if FileAccess.file_exists(RUNTIME_CONFIG_PATH) else RUNTIME_EXAMPLE_PATH

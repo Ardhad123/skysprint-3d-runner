@@ -66,7 +66,46 @@ func _ready() -> void:
 
 	SceneRouter.page_changed.connect(_on_page_changed)
 	SceneRouter.status_banner.connect(_on_status_banner)
-	SceneRouter.navigate("splash", {}, false)
+	if "--smoke-test" in OS.get_cmdline_user_args():
+		call_deferred("_run_smoke_test")
+	else:
+		SceneRouter.navigate("splash", {}, false)
+
+func _run_smoke_test() -> void:
+	print("SMOKE: starting")
+	FirebaseClient.enter_offline_practice_mode()
+	var tested := 0
+	for page_id: String in PAGE_SCRIPTS.keys():
+		if page_id in ["splash", "loading"]:
+			continue
+		print("SMOKE: page ", page_id)
+		SceneRouter.navigate(page_id, {"level": 1, "mode": 0, "score": 500, "coins": 20, "distance": 150, "won": true, "canRevive": true}, false)
+		await get_tree().process_frame
+		if _current_page_node == null:
+			push_error("Smoke test failed to mount page: " + page_id)
+			get_tree().quit(1)
+			return
+		tested += 1
+
+	print("SMOKE: mounting gameplay")
+	SceneRouter.navigate("gameplay", {"level": 1, "mode": 0}, false)
+	await get_tree().process_frame
+	if _active_gameplay == null or _active_gameplay.player == null or _active_gameplay.track_gen == null:
+		push_error("Smoke test failed to initialize 3D Gameplay")
+		get_tree().quit(1)
+		return
+
+	_active_gameplay.player._move_lane(-1)
+	_active_gameplay.player._request_jump()
+	await get_tree().process_frame
+	_active_gameplay.player._request_slide()
+	_active_gameplay.player.activate_powerup("shield")
+	_active_gameplay.player.activate_powerup("coin_magnet")
+	await get_tree().process_frame
+	_active_gameplay.queue_free()
+	_active_gameplay = null
+	print("SMOKE_TEST_PASSED pages=", tested)
+	get_tree().quit(0)
 
 func _process(delta: float) -> void:
 	if _toast_timer > 0.0:

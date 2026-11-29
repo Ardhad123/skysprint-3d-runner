@@ -13,7 +13,7 @@ func _ready() -> void:
 	sb.bg_color = Color("#0F172A")
 	sb.border_color = Color("#1E293B")
 	sb.border_width_top = 2
-	add_stylebox_override("panel", sb)
+	add_theme_stylebox_override("panel", sb)
 
 	var hbox := HBoxContainer.new()
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER

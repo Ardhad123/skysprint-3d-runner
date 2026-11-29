@@ -54,7 +54,7 @@ static func make_card(parent: Control, heading: String = "", body: String = "") 
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(12)
 	sb.set_content_margin_all(12)
-	panel.add_stylebox_override("panel", sb)
+	panel.add_theme_stylebox_override("panel", sb)
 	parent.add_child(panel)
 
 	var box := VBoxContainer.new()

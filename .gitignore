@@ -8,6 +8,11 @@
 *google-services*.json
 firebase-debug.log
 firestore-debug.log
+local_dev_keystore/
+godot_project/config/firebase_runtime.json
+admin_dashboard/runtime_config.json
+firebase/.firebaserc
+firebase/functions/.env
 
 # Godot generated files
 godot_project/.godot/

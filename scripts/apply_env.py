@@ -33,7 +33,62 @@ def parse_env(path: str) -> dict[str, str]:
     return values
 
 
+def update_env_from_google_services(gs_path: str) -> None:
+    with open(gs_path, "r", encoding="utf-8") as f:
+        gs = json.load(f)
+    p_info = gs.get("project_info", {})
+    project_id = p_info.get("project_id", "")
+    project_number = p_info.get("project_number", "")
+    storage_bucket = p_info.get("storage_bucket", "")
+
+    clients = gs.get("client", [])
+    android_app_id = ""
+    api_key = ""
+    web_client_id = ""
+    for c in clients:
+        c_info = c.get("client_info", {})
+        if c_info.get("android_client_info", {}).get("package_name") == "com.fx.skysprint3d" or not android_app_id:
+            android_app_id = c_info.get("mobilesdk_app_id", android_app_id)
+            keys = c.get("api_key", [])
+            if keys:
+                api_key = keys[0].get("current_key", api_key)
+            for oc in c.get("oauth_client", []):
+                if oc.get("client_type") == 3 and oc.get("client_id"):
+                    web_client_id = oc["client_id"]
+
+    updates = {
+        "FIREBASE_PROJECT_ID": project_id,
+        "FIREBASE_API_KEY": api_key,
+        "FIREBASE_AUTH_DOMAIN": f"{project_id}.firebaseapp.com" if project_id else "",
+        "FIREBASE_STORAGE_BUCKET": storage_bucket,
+        "FIREBASE_MESSAGING_SENDER_ID": project_number,
+        "FIREBASE_APP_ID_ANDROID": android_app_id,
+        "GOOGLE_WEB_CLIENT_ID": web_client_id,
+    }
+
+    src = ENV_PATH if os.path.isfile(ENV_PATH) else os.path.join(ROOT, ".env.example")
+    with open(src, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    out_lines = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#") and "=" in line:
+            k = line.split("=", 1)[0].strip()
+            if k in updates and updates[k]:
+                out_lines.append(f"{k}={updates[k]}\n")
+                continue
+        out_lines.append(line)
+
+    with open(ENV_PATH, "w", encoding="utf-8") as f:
+        f.writelines(out_lines)
+    print(f"Updated {ENV_PATH} from {gs_path}.")
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--from-google-services":
+        update_env_from_google_services(sys.argv[2])
+
     if not os.path.isfile(ENV_PATH):
         print(f"ERROR: {ENV_PATH} not found. Copy .env.example to .env and fill in your credentials first.")
         return 1
@@ -87,6 +142,15 @@ def main() -> int:
             "projectId": godot_runtime["projectId"],
             "functionsBaseUrl": functions_url,
         }, f, indent=2)
+
+    # Sync admin_dashboard files into firebase/hosting_dist for Firebase Hosting deploy
+    import shutil
+    hosting_dist = os.path.join(ROOT, "firebase", "hosting_dist")
+    os.makedirs(hosting_dist, exist_ok=True)
+    for fname in ["index.html", "styles.css", "app.js", "rbac.js", "runtime_config.json"]:
+        src_f = os.path.join(ROOT, "admin_dashboard", fname)
+        if os.path.isfile(src_f):
+            shutil.copy2(src_f, os.path.join(hosting_dist, fname))
 
     if godot_runtime["projectId"]:
         with open(os.path.join(ROOT, "firebase", ".firebaserc"), "w", encoding="utf-8") as f:

@@ -13,6 +13,7 @@ godot_project/config/firebase_runtime.json
 admin_dashboard/runtime_config.json
 firebase/.firebaserc
 firebase/functions/.env
+firebase/hosting_dist/
 
 # Godot generated files
 godot_project/.godot/

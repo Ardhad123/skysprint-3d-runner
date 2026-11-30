@@ -34,6 +34,33 @@ func _on_android_google_sign_in(success: bool, google_id_token: String, err_msg:
 		return
 	await sign_in_with_google_id_token(google_id_token)
 
+func sign_in_with_email_password(user_email: String, password: String) -> Dictionary:
+	return await _email_auth_request("accounts:signInWithPassword", user_email, password)
+
+func sign_up_with_email_password(user_email: String, password: String) -> Dictionary:
+	return await _email_auth_request("accounts:signUp", user_email, password)
+
+func _email_auth_request(endpoint: String, user_email: String, password: String) -> Dictionary:
+	var api_key := str(config.get("apiKey", ""))
+	if api_key == "":
+		return {"ok": false, "error": "FIREBASE_API_KEY_MISSING", "message": "Firebase API key is not configured."}
+	var url := "https://identitytoolkit.googleapis.com/v1/%s?key=%s" % [endpoint, api_key]
+	var body := JSON.stringify({"email": user_email, "password": password, "returnSecureToken": true})
+	var req := HTTPRequest.new()
+	req.timeout = 12.0
+	add_child(req)
+	var err := req.request(url, PackedStringArray(["Content-Type: application/json"]), HTTPClient.METHOD_POST, body)
+	if err != OK:
+		req.queue_free()
+		return {"ok": false, "error": "AUTH_HTTP_FAILED"}
+	var result = await req.request_completed
+	req.queue_free()
+	var parsed = JSON.parse_string((result[3] as PackedByteArray).get_string_from_utf8())
+	if typeof(parsed) != TYPE_DICTIONARY or parsed.has("error"):
+		var msg := str(parsed.get("error", {}).get("message", "Authentication failed")) if typeof(parsed) == TYPE_DICTIONARY else "Invalid auth response"
+		return {"ok": false, "error": "FIREBASE_EMAIL_AUTH_FAILED", "message": msg}
+	return await sign_in_with_email_token(str(parsed.get("idToken", "")), str(parsed.get("localId", "")), str(parsed.get("email", user_email)))
+
 func sign_in_with_google_id_token(google_id_token: String) -> Dictionary:
 	var api_key := str(config.get("apiKey", ""))
 	if api_key == "":

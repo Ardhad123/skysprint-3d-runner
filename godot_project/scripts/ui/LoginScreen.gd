@@ -2,6 +2,8 @@ extends Control
 ## 3. Google Login Screen: Firebase Google Sign-In, staging token connect, and explicit Offline Practice entry.
 
 var _status_lbl: Label
+var _email_input: LineEdit
+var _password_input: LineEdit
 var _token_input: LineEdit
 var _uid_input: LineEdit
 
@@ -25,6 +27,26 @@ func _ready() -> void:
 		"Backend Configured: %s" % ("Yes" if FirebaseClient.is_backend_configured() else "Not configured (Offline Practice available)"),
 		"info"
 	)
+
+	var email_card := UITheme.make_card(
+		content,
+		"Firebase Email & Password",
+		"Sign in or create an online SkySprint 3D account via Firebase Authentication."
+	)
+	_email_input = LineEdit.new()
+	_email_input.placeholder_text = "Email address"
+	email_card.add_child(_email_input)
+
+	_password_input = LineEdit.new()
+	_password_input.placeholder_text = "Password (6+ chars)"
+	_password_input.secret = true
+	email_card.add_child(_password_input)
+
+	var email_row := HBoxContainer.new()
+	email_row.add_theme_constant_override("separation", 8)
+	email_row.add_child(UITheme.make_primary_button("Sign In", func(): _on_email_auth(false)))
+	email_row.add_child(UITheme.make_primary_button("Create Account", func(): _on_email_auth(true)))
+	email_card.add_child(email_row)
 
 	var staging_card := UITheme.make_card(
 		content,
@@ -62,6 +84,22 @@ func _on_google_sign_in() -> void:
 			_status_lbl.text = "Waiting for Android Google Sign-In prompt..."
 	else:
 		_status_lbl.text = str(res.get("message", res.get("error", "Sign-In failed")))
+		_status_lbl.modulate = Color("#FF8A80")
+
+func _on_email_auth(create_account: bool) -> void:
+	var em := _email_input.text.strip_edges()
+	var pw := _password_input.text
+	if em == "" or pw.length() < 6:
+		_status_lbl.text = "Enter a valid email and password (at least 6 characters)."
+		_status_lbl.modulate = Color("#FFD180")
+		return
+	_status_lbl.text = "Creating account..." if create_account else "Signing in..."
+	var res := await (FirebaseClient.sign_up_with_email_password(em, pw) if create_account else FirebaseClient.sign_in_with_email_password(em, pw))
+	if res.get("ok", false):
+		await LiveOpsClient.refresh_live_content()
+		SceneRouter.navigate("home", {}, false)
+	else:
+		_status_lbl.text = str(res.get("message", res.get("error", "Auth failed")))
 		_status_lbl.modulate = Color("#FF8A80")
 
 func _on_staging_connect() -> void:
